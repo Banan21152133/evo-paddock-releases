@@ -5,7 +5,9 @@
 
 ## ⬇ Pobierz / Download
 
-**[Najnowsza wersja → EvoPaddock.exe](https://github.com/Banan21152133/evo-paddock-releases/releases/latest)**
+🌐 **Strona / Website:** https://meassdev.github.io/evo-paddock-releases/
+
+**[Najnowsza wersja → EvoPaddock.exe](https://github.com/MeAssDev/evo-paddock-releases/releases/latest)**
 
 Pobierz `EvoPaddock.exe` i uruchom (np. z pulpitu). Nie wymaga instalowania .NET. Dane trzyma w `%AppData%\EvoPaddock`.
 Nowe wersje aplikacja pobiera sama (Ustawienia → Aktualizacje, tam też biblioteka starszych wersji).
@@ -33,4 +35,4 @@ Wymagania: Windows 10/11 64-bit, Assetto Corsa EVO ze Steam.
 
 ## Zmiany
 
-Opis każdej wersji jest przy [wydaniach](https://github.com/Banan21152133/evo-paddock-releases/releases).
+Opis każdej wersji jest przy [wydaniach](https://github.com/MeAssDev/evo-paddock-releases/releases).
