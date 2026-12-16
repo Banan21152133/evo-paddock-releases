@@ -5,6 +5,7 @@ next to the Polish one in docs/releases/CHANGELOG.md.
 
 ## 0.9.663
 - New EVO Paddock website with a live replica of the launcher and the in-game apps.
+- The replica on the website uses the real car and track previews, all 77 cars, 19 tracks with 38 layouts and the Eifel Free Roam map with its 13 car parks.
 
 ## 0.9.662
 - Photo mode: “Reset settings” button (colour, effects, framing and camera return to how they were before photo mode).

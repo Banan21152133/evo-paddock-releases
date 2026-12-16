@@ -413,3 +413,32 @@ details p { margin: 0 0 16px; color: var(--mut); }
 .g-tg p { margin: 0 0 0 6px; font-size: 8px; color: var(--mut); display: flex; flex-direction: column; }
 .g-tg p b { font-size: 13px; color: #fff; }
 .g-tg p em { font-style: normal; font-size: 9px; }
+
+/* ===== real previews (docs/site/data) ===== */
+.vcard.has-img { background-size: cover; background-position: center; }
+.vcard.has-img .carsvg, .vcard.has-img .tracksvg, .vcard.has-img .ghostword { display: none; }
+.picker { position: absolute; inset: 52px 0 37px 0; background: rgba(11, 13, 18, .97); z-index: 4; padding: 0 32px 16px; display: flex; flex-direction: column; animation: pageIn .3s var(--ease); }
+.picker[hidden] { display: none; }
+.pk-head { display: flex; align-items: center; gap: 14px; }
+.pk-head .bigtabs { margin-right: auto; }
+.pk-search { width: auto; color: var(--mut); }
+.pk-grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start; padding: 4px 4px 8px 0; scrollbar-width: thin; scrollbar-color: var(--panel3) transparent; }
+.pk-brand { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--mut); margin: 6px 0 -4px; letter-spacing: .04em; }
+.pk-tile { height: 128px; border-radius: 14px; position: relative; overflow: hidden; cursor: pointer; transition: transform .18s var(--ease), box-shadow .18s;
+  background: linear-gradient(45deg, var(--a, #3A0F1A), var(--b, #E0213F)); background-size: cover; background-position: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.pk-tile:hover { transform: scale(1.025); }
+.pk-tile.on { box-shadow: 0 0 0 2px var(--acc), 0 0 22px rgba(255, 59, 78, .45); }
+.pk-tile .vname { font-size: 13px; padding: 18px 12px 8px; }
+.pk-tile small { display: block; font-weight: 400; font-size: 11px; opacity: .75; }
+.map.has-img { background-size: cover; background-position: center; }
+.map.has-img svg { display: none; }
+.load-head.has-img { background-size: cover; background-position: center; }
+.load-head .carimg { position: absolute; right: 10px; bottom: -6px; width: 260px; z-index: 1; }
+.map.has-img { display: grid; place-items: center; background: #13301f; }
+.map-frame { position: relative; height: 100%; max-width: 100%; background-size: 100% 100%; }
+.map-frame .pin { width: 18px; height: 18px; margin: -18px 0 0 -9px; }
+.town { position: absolute; transform: translate(-50%, -50%); font: 600 10px var(--ui); color: rgba(255, 255, 255, .75); text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap; }
+.town.s1 { font-size: 9px; color: rgba(255, 255, 255, .55); }
+.town.s3 { font-size: 12px; color: #fff; }
+.maplbl { z-index: 2; text-shadow: 0 1px 3px #000; }
+.load-head.has-img .carsvg { display: none; }

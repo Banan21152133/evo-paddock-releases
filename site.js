@@ -64,34 +64,136 @@
   }
   secs.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.sec); }); });
 
-  // car / track pickers
-  var cars = ["Porsche 992 GT3 R", "BMW M4 GT3", "Ferrari 296 GT3", "Mazda MX-5 ND Cup", "Porsche 911 GT3 RS (992)", "BMW M4 CSL"];
-  var tracks = [["Brands Hatch", "Grand Prix"], ["Imola", "Grand Prix"], ["Monza", "Grand Prix"], ["Spa-Francorchamps", "Grand Prix"], ["Nürburgring", "GP"]];
-  var ci = 0, ti = 0;
+  // car / track pickers – real previews and names from data/data.json when present (exported from EVO Paddock's cache)
+  var cars = [{ name: "Porsche 992 GT3 R", brand: "Porsche" }, { name: "BMW M4 GT3", brand: "BMW" }, { name: "Ferrari 296 GT3", brand: "Ferrari" },
+    { name: "Mazda MX-5 ND Cup", brand: "Mazda" }, { name: "Porsche 911 GT3 RS (992)", brand: "Porsche" }, { name: "BMW M4 CSL", brand: "BMW" }];
+  var tracks = [{ name: "Brands Hatch", layouts: ["Grand Prix", "Indy"] }, { name: "Imola", layouts: ["Grand Prix"] }, { name: "Monza", layouts: ["Grand Prix"] },
+    { name: "Spa-Francorchamps", layouts: ["Grand Prix"] }, { name: "Nürburgring", layouts: ["GP", "Sprint"] }];
+  var ci = 0, ti = 0, li = 0;
+  function img(url) { return url ? "url('" + encodeURI(url).replace(/'/g, "%27") + "')" : ""; }
   function lapFor(a, b) { var t = 82 + ((a * 7 + b * 13) % 31) + ((a * 37 + b * 11) % 1000) / 1000; return Math.floor(t / 60) + ":" + ("0" + (t % 60).toFixed(3)).slice(-6); }
+  function paintCard(card, item, isCar) {
+    var p = nameGradient(card, item.name, isCar);
+    card.style.backgroundImage = item.image ? img(item.image) + ", linear-gradient(45deg," + p[0] + "," + p[1] + ")" : "";
+    card.classList.toggle("has-img", !!item.image);
+    return p;
+  }
+  function setCar(i) {
+    ci = i; var car = cars[ci], c = $("#carCard");
+    var p = paintCard(c, car, true);
+    $(".ghostword", c).textContent = car.name.split(" ")[0];
+    $("#carName").textContent = car.name;
+    $("#carCombo span").textContent = car.name;
+    if (!tracks[ti].image) $("#loadHead").style.background = "linear-gradient(45deg," + p[0] + "," + p[1] + ")";
+    refreshStats();
+  }
+  function setTrack(i) {
+    ti = i; li = 0; var t = tracks[ti], c = $("#trackCard");
+    paintCard(c, t, false);
+    $("#trackName").textContent = t.name;
+    showLayout();
+    var lh = $("#loadHead");
+    lh.classList.toggle("has-img", !!t.image);
+    if (t.image) lh.style.background = img(t.image) + " center/cover";
+    refreshStats();
+  }
   function refreshStats() {
     $("#best1").textContent = lapFor(0, ti);
     $("#best2").textContent = lapFor(ci + 1, ti);
-    $("#loadTitle").textContent = tracks[ti][0] + " · " + tracks[ti][1];
-    $("#loadCar").textContent = cars[ci];
+    var lay = (tracks[ti].layouts || [])[li];
+    $("#loadTitle").textContent = tracks[ti].name + (lay ? " · " + (lay.name || lay) : "");
+    $("#loadCar").textContent = cars[ci].name;
   }
-  $("#carCard").addEventListener("click", function () {
-    ci = (ci + 1) % cars.length;
-    var c = $("#carCard"); c.dataset.name = cars[ci];
-    var p = nameGradient(c, cars[ci], true);
-    $(".ghostword", c).textContent = cars[ci].split(" ")[0];
-    $("#carName").textContent = cars[ci];
-    $("#carCombo span").textContent = cars[ci];
-    $("#loadHead").style.background = "linear-gradient(45deg," + p[0] + "," + p[1] + ")";
-    refreshStats();
+  function layoutName(l) { return l ? (typeof l === "string" ? l : l.name + (l.lengthKm ? " · " + l.lengthKm.toFixed(2) + " km" : "")) : ""; }
+  function showLayout() {
+    var t = tracks[ti], l = (t.layouts || [])[li];
+    $("#layoutCombo span").textContent = layoutName(l);
+    var im = (l && l.image) || t.image;
+    if (im) { $("#trackCard").style.backgroundImage = img(im); $("#loadHead").style.background = img(im) + " center/cover"; }
+  }
+  $("#layoutCombo").addEventListener("click", function () {
+    var ls = tracks[ti].layouts || []; if (!ls.length) return;
+    li = (li + 1) % ls.length; showLayout(); refreshStats();
   });
-  $("#trackCard").addEventListener("click", function () {
-    ti = (ti + 1) % tracks.length;
-    var c = $("#trackCard"); nameGradient(c, tracks[ti][0], false);
-    $("#trackName").textContent = tracks[ti][0];
-    $("#layoutCombo span").textContent = tracks[ti][1];
-    refreshStats();
-  });
+
+  // picker overlay: brands → tiles, like CarPickerOverlay
+  function openPicker(isCar) {
+    var grid = $("#pkGrid"), list = isCar ? cars : tracks, last = null;
+    grid.textContent = "";
+    $("#pkTitle").textContent = isCar ? "CHOOSE A CAR" : "CHOOSE A TRACK";
+    $("#pkCount").textContent = list.length + (isCar ? " cars" : " tracks") + " from the game";
+    var order = list.map(function (x, i) { return i; });
+    if (isCar) order.sort(function (a, b) { return (list[a].brand || "").localeCompare(list[b].brand || "") || list[a].name.localeCompare(list[b].name); });
+    order.forEach(function (i) {
+      var it = list[i];
+      if (isCar && it.brand && it.brand !== last) { last = it.brand; grid.appendChild(Object.assign(document.createElement("div"), { className: "pk-brand", textContent: it.brand.toUpperCase() })); }
+      var tile = document.createElement("div");
+      tile.className = "pk-tile" + (i === (isCar ? ci : ti) ? " on" : "");
+      var p = nameGradient(tile, it.name, isCar);
+      if (it.image) tile.style.backgroundImage = img(it.image) + ", linear-gradient(45deg," + p[0] + "," + p[1] + ")";
+      var nm = document.createElement("div"); nm.className = "vname";
+      var t = document.createElement("span"); t.textContent = it.name;
+      var sub = isCar ? it["class"] : [it.country, it.layouts && it.layouts.length ? (it.layouts.length > 1 ? it.layouts.length + " layouts" : layoutName(it.layouts[0])) : ""].filter(Boolean).join(" · ");
+      if (sub) { var sm = document.createElement("small"); sm.textContent = sub; t.appendChild(sm); }
+      nm.appendChild(t); tile.appendChild(nm);
+      tile.addEventListener("click", function () { (isCar ? setCar : setTrack)(i); $("#picker").hidden = true; });
+      grid.appendChild(tile);
+    });
+    $("#picker").hidden = false; grid.scrollTop = 0;
+  }
+  $("#carCard").addEventListener("click", function () { openPicker(true); });
+  $("#carCombo").addEventListener("click", function () { openPicker(true); });
+  $("#trackCard").addEventListener("click", function () { openPicker(false); });
+  $("#pkClose").addEventListener("click", function () { $("#picker").hidden = true; });
+
+  fetch("data/data.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    function path(x) { return x ? "data/" + x.replace(/^\.?\/?(data\/)?/, "") : ""; }
+    if (d.cars && d.cars.length) {
+      cars = d.cars.map(function (c) { return { name: c.name, brand: c.brand || c.name.split(" ")[0], "class": [c["class"], c.year].filter(Boolean).join(" · "), image: path(c.image) }; });
+      var pref = cars.findIndex(function (c) { return c.name === "BMW M4 GT3"; }); if (pref < 0) pref = cars.findIndex(function (c) { return /GT3/.test(c.name); });
+      setCar(pref < 0 ? 0 : pref);
+      var road = cars.find(function (c) { return c.name === "BMW M4 CSL"; }) || cars[0];
+      var fc = $(".f-side .vcard");
+      paintCard(fc, road, true);
+      $(".vname span", fc).textContent = road.name; $(".ghostword", fc).textContent = road.brand;
+    }
+    if (d.tracks && d.tracks.length) {
+      tracks = d.tracks.map(function (t) {
+        var ls = (t.layouts || []).map(function (l) { return typeof l === "string" ? { name: l } : { name: l.name, lengthKm: l.lengthKm, image: path(l.image) }; });
+        return { name: t.name, country: t.country, layouts: ls, image: path(t.image) };
+      });
+      var bh = tracks.findIndex(function (t) { return /brands/i.test(t.name); });
+      setTrack(bh < 0 ? 0 : bh);
+    }
+    var fr = d.freeroam;
+    if (fr && fr.image) {
+      var map = $("#map");
+      $$(".pin", map).forEach(function (p) { map.removeChild(p); });
+      map.classList.add("has-img");
+      var frame = document.createElement("div"); frame.className = "map-frame";
+      frame.style.aspectRatio = (fr.imageWidth || 1800) + " / " + (fr.imageHeight || 1440);
+      frame.style.backgroundImage = img(path(fr.image));
+      map.appendChild(frame);
+      (fr.towns || []).forEach(function (tw) {
+        var l = document.createElement("span"); l.className = "town s" + (tw.size || 1);
+        l.style.left = (tw.x * 100) + "%"; l.style.top = (tw.y * 100) + "%"; l.textContent = tw.name;
+        frame.appendChild(l);
+      });
+      var first = null;
+      (fr.spawns || []).forEach(function (sp) {
+        var b = document.createElement("button");
+        b.className = "pin"; b.style.left = (sp.x * 100) + "%"; b.style.top = (sp.y * 100) + "%";
+        b.title = sp.name; b.setAttribute("aria-label", sp.name);
+        b.addEventListener("click", function () { $$(".pin", frame).forEach(function (x) { x.classList.toggle("on", x === b); }); $("#spawnName").textContent = sp.name; });
+        frame.appendChild(b);
+        if (!first || sp.name === "Touristenfahrten") first = [b, sp];
+      });
+      if (first) { first[0].classList.add("on"); $("#spawnName").textContent = first[1].name; }
+      $(".maplbl", map).textContent = (fr.name || "Eifel").toUpperCase() + " · " + (fr.spawns || []).length + " CAR PARKS";
+    }
+    var nl = tracks.reduce(function (n, t) { return n + (t.layouts || []).length; }, 0);
+    $("#wstatus").textContent = "Ready – " + cars.length + " cars, " + tracks.length + " tracks (" + nl + " layouts), 1 Free Roam world";
+  }).catch(function () { /* no exported data: vector placeholders, as the app shows without previews */ });
 
   // combos that cycle through options
   $$("[data-cycle]").forEach(function (c) {
