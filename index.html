@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>EVO Paddock – launcher and manager for Assetto Corsa EVO</title>
+<meta content="EVO Paddock: a Content Manager-style launcher and manager for Assetto Corsa EVO. Quick launch, Free Roam, 3D showroom, mods and in-game apps. One exe, no install." name="description"/>
+<meta content="EVO Paddock – launcher for Assetto Corsa EVO" property="og:title"/>
+<meta content="Quick launch, Free Roam, 3D showroom, mods and in-game apps. One exe." property="og:description"/>
+<meta content="https://meassdev.github.io/evo-paddock-releases/img/og.jpg" property="og:image"/>
+<meta content="#0B0D12" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="glow"></div>
+<!-- ===== Top bar: same as the launcher's ===== -->
+<header class="top">
+<a aria-label="EVO Paddock" class="brand" href="#top">
+<span class="badge"><svg viewbox="0 0 26 26"><path d="M6,19 L12,7 L15,7 L9,19 Z M12,19 L18,7 L21,7 L15,19 Z"></path></svg></span>
+<span class="word"><b>EVO</b> PADDOCK</span>
+</a>
+<nav class="topnav" id="topnav">
+<a href="#launcher">LAUNCHER</a>
+<a href="#funkcje">FEATURES</a>
+<a href="#w-grze">IN GAME</a>
+<a href="#start">GET STARTED</a>
+<a href="#zmiany">CHANGES</a>
+<a href="#faq">FAQ</a>
+</nav>
+<div class="top-right">
+<span class="pill status"><i class="dot"></i><span id="relpill">latest release</span></span>
+
+<a class="btn primary sm dl-link" href="https://github.com/MeAssDev/evo-paddock-releases/releases/latest/download/EvoPaddock.exe">Download</a>
+</div>
+</header>
+<main id="top">
+<!-- ===== Hero ===== -->
+<section class="hero">
+<p class="eyebrow reveal"><span class="pill"><i class="dot on"></i><span>For Assetto Corsa EVO · Windows 10/11</span></span></p>
+<h1 class="reveal">
+<span>Pick. Hit</span> <span class="grad">DRIVE!</span><br/>
+<span class="thin">You're on track.</span>
+</h1>
+<p class="lead reveal">A Content Manager-style launcher and manager, written from scratch for Assetto Corsa EVO. Cars, tracks, Free Roam, a 3D showroom, mods and in-game apps – one exe, no install.</p>
+<div class="cta reveal">
+<a class="btn primary big dl-link" href="https://github.com/MeAssDev/evo-paddock-releases/releases/latest/download/EvoPaddock.exe">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"></path></svg>
+<span><span>Download EvoPaddock.exe</span><small class="ver" id="ver">latest version · Windows 10/11</small></span>
+</a>
+<a class="btn ghost big" href="#launcher">Try it on the page ↓</a>
+</div>
+</section>
+<!-- ===== Interactive launcher replica ===== -->
+<section class="stage reveal" id="launcher">
+<div class="stage-fit" id="fit">
+<div aria-label="EVO Paddock" class="win" id="win" role="region">
+<div aria-hidden="true" class="win-glow"></div>
+<div class="w-top">
+<div class="brand">
+<span class="badge"><svg viewbox="0 0 26 26"><path d="M6,19 L12,7 L15,7 L9,19 Z M12,19 L18,7 L21,7 L15,19 Z"></path></svg></span>
+<span class="word"><b>EVO</b> PADDOCK</span>
+</div>
+<div class="w-nav" id="wnav">
+<button class="on" data-sec="drive">DRIVE</button>
+<button data-sec="free">FREE ROAM</button>
+<button data-sec="show">SHOWROOM</button>
+<button data-sec="content">CONTENT</button>
+<button data-sec="online">ONLINE</button>
+<button data-sec="settings">SETTINGS</button>
+</div>
+<span class="pill gstat"><i class="dot" id="gdot"></i><span id="gtext">game not running</span></span>
+<span class="w-drop" id="wdrop" title="Mody"><svg viewbox="0 0 24 24"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"></path></svg><i>3</i></span>
+<div class="caps"><span>–</span><span>□</span><span class="x">✕</span></div>
+</div>
+<!-- DRIVE -->
+<div class="w-sec on" data-sec="drive">
+<div class="bigtabs"><span class="on">DRIVE</span><span>LAPS</span><span>REPLAYS</span></div>
+<div class="drive">
+<div class="d-left">
+<div class="pair">
+<div>
+<div class="vcard car" data-name="Porsche 992 GT3 R" id="carCard">
+<span class="ghostword">Porsche</span>
+<svg class="carsvg" viewbox="0 0 206 62"><path d="M6,46 C7,39 14,35 30,33 L58,29 C74,18 96,13 122,14 C142,15 158,21 171,29 L188,32 C196,34 200,40 200,46 L198,49 L176,49 A13,13 0 0 0 150,49 L60,49 A13,13 0 0 0 34,49 L8,49 Z M47,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M163,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"></path></svg>
+<div class="vname"><span id="carName">Porsche 992 GT3 R</span><i>⋯</i></div>
+</div>
+<div class="combo" id="carCombo"><span>Porsche 992 GT3 R</span></div>
+</div>
+<div>
+<div class="vcard track" data-name="Brands Hatch" id="trackCard">
+<svg class="tracksvg" viewbox="0 0 230 118"><path d="M40,92 C18,92 12,70 26,58 L70,22 C84,10 104,12 112,26 L124,46 C130,56 142,58 152,50 L176,30 C192,18 214,28 210,48 L204,80 C201,96 186,104 170,100 L132,90 C120,87 110,92 102,100 C92,110 76,112 62,104 Z"></path></svg>
+<div class="vname"><span id="trackName">Brands Hatch</span><i>⋯</i></div>
+</div>
+<div class="combo" id="layoutCombo"><span>Grand Prix</span></div>
+</div>
+</div>
+<div class="card stats">
+<div><span>Best lap on the track</span><b class="a2" id="best1">1:24.381</b></div>
+<div><span>Best with this car here</span><b class="a2" id="best2">1:25.106</b></div>
+<div><span>Last drive with this car</span><b id="last">yesterday, 21:14</b></div>
+</div>
+</div>
+<div class="d-right">
+<div class="card cond">
+<label><span><span>Time: </span><b id="tval">14:30</b></span><input id="tod" max="95" min="0" type="range" value="58"/></label>
+<label><span>Weather</span><div class="combo" data-cycle="Clear|Light clouds|Overcast|Rain"><span>Clear</span></div></label>
+<label><span>Track (grip)</span><div class="combo" data-cycle="Optimal|Rubbered|Green"><span>Optimal</span></div></label>
+<label><span><span>Time speed: </span><b id="sval">×1</b></span><input id="tsp" max="24" min="1" type="range" value="1"/></label>
+<label><span><span>Temperature: </span><b id="cval">24 °C</b></span><input id="tmp" max="45" min="-5" type="range" value="24"/></label>
+<label><span><span>Wind: </span><b id="wval">2.0</b></span><input id="wnd" max="100" min="0" type="range" value="20"/></label>
+</div>
+<div class="modetabs" id="modes">
+<span class="on">PRACTICE</span><span>HOTLAP</span><span>HOT STINT</span><span>QUICK RACE</span><span>WEEKEND</span>
+</div>
+<div class="card sess">
+<b id="sessInfo">Practice · 60 min · start in the pit lane</b>
+<p class="muted">Session settings from your last game save (last_season).</p>
+<div class="row"><span class="btn">⟳  Refresh from game</span><span class="btn">Launch game only</span></div>
+</div>
+</div>
+</div>
+<div class="bottom">
+<span class="label">PRESET</span>
+<div class="combo w200"><span>Sunday GT3</span></div>
+<div class="tbox">Preset name</div>
+<span class="btn">Save preset</span>
+<span class="btn ghostbtn">Delete</span>
+<button class="btn primary go" id="go">DRIVE!</button>
+</div>
+</div>
+<!-- FREE ROAM -->
+<div class="w-sec" data-sec="free">
+<div class="bigtabs"><span class="on">FREE ROAM</span></div>
+<div class="free">
+<div class="f-side">
+<div class="vcard car small" data-name="BMW M4 CSL">
+<span class="ghostword">BMW</span>
+<svg class="carsvg" viewbox="0 0 206 62"><path d="M6,46 C7,39 14,35 30,33 L58,29 C74,18 96,13 122,14 C142,15 158,21 171,29 L188,32 C196,34 200,40 200,46 L198,49 L176,49 A13,13 0 0 0 150,49 L60,49 A13,13 0 0 0 34,49 L8,49 Z M47,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M163,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"></path></svg>
+<div class="vname"><span>BMW M4 CSL</span><i>⋯</i></div>
+</div>
+<div class="card">
+<div class="lbl">Start</div>
+<b id="spawnName">Parking Nordschleife</b>
+<p class="muted">Click a car park on the map.</p>
+<div class="toggles">
+<span class="tg on">Traffic</span><span class="tg on">Collisions</span><span class="tg">Replays</span>
+</div>
+</div>
+<button class="btn primary go" data-go="">DRIVE!</button>
+</div>
+<div class="card map" id="map">
+<svg aria-hidden="true" viewbox="0 0 640 380">
+<defs><pattern height="32" id="grid" patternunits="userSpaceOnUse" width="32"><path d="M32 0H0V32" fill="none" stroke="#ffffff08"></path></pattern></defs>
+<rect fill="url(#grid)" height="380" width="640"></rect>
+<path class="road minor" d="M20 300 C120 280 160 220 240 230 S380 300 460 260 620 120 630 60"></path>
+<path class="road minor" d="M80 40 C140 120 200 140 260 120 S360 40 420 60"></path>
+<path class="road minor" d="M300 370 C320 300 300 250 330 200 S420 120 520 140"></path>
+<path class="road ring" d="M120 190 C110 120 170 70 250 80 C320 88 330 140 400 130 C470 120 520 90 560 130 C600 170 560 220 520 230 C470 244 470 290 420 310 C360 334 300 300 250 300 C190 300 130 260 120 190 Z"></path>
+</svg>
+<button class="pin on" data-name="Parking Nordschleife" style="left:19%;top:50%"></button>
+<button class="pin" data-name="Döttinger Höhe" style="left:64%;top:33%"></button>
+<button class="pin" data-name="Adenau" style="left:85%;top:58%"></button>
+<button class="pin" data-name="Breidscheid" style="left:46%;top:79%"></button>
+<span class="maplbl">EIFEL</span>
+</div>
+</div>
+</div>
+<!-- SHOWROOM -->
+<div class="w-sec" data-sec="show">
+<div class="bigtabs"><span class="on">SHOWROOM</span></div>
+<div class="show">
+<div class="stage3d" id="stage3d">
+<div class="floor"></div>
+<svg class="showcar" viewbox="0 0 206 62"><defs><lineargradient id="paint" x1="0" x2="0" y1="0" y2="1"><stop id="p0" offset="0" stop-color="#ff6b78"></stop><stop id="p1" offset="1" stop-color="#9c1027"></stop></lineargradient></defs><path d="M6,46 C7,39 14,35 30,33 L58,29 C74,18 96,13 122,14 C142,15 158,21 171,29 L188,32 C196,34 200,40 200,46 L198,49 L176,49 A13,13 0 0 0 150,49 L60,49 A13,13 0 0 0 34,49 L8,49 Z" fill="url(#paint)"></path><path class="win3d" d="M64,29 C78,20 98,17 120,17 C136,18 150,22 160,28 Z"></path><circle class="wheel" cx="47" cy="49" id="wh1" r="11"></circle><circle class="wheel" cx="163" cy="49" id="wh2" r="11"></circle><circle class="rim" cx="47" cy="49" r="6"></circle><circle class="rim" cx="163" cy="49" r="6"></circle></svg>
+<div class="s-title"><b>Porsche 992 GT3 RS</b><span class="muted">Drag to rotate · scroll to zoom</span></div>
+</div>
+<div class="s-panel">
+<div class="smalltabs"><span class="on">Paint</span><span>Finish</span><span>Wheels and brakes</span><span>Interior</span></div>
+<div class="lbl">Colour</div>
+<div class="swatches" id="sw">
+<button class="on" data-n="Guards Red" style="--c:#ff3b4e;--d:#9c1027"></button>
+<button data-n="White" style="--c:#f7f7f2;--d:#a9acb3"></button>
+<button data-n="Jet Black" style="--c:#2b2f38;--d:#07080b"></button>
+<button data-n="Shark Blue" style="--c:#4bb3ff;--d:#0d4f8c"></button>
+<button data-n="Python Green" style="--c:#9cff5a;--d:#3b8a12"></button>
+<button data-n="Lava Orange" style="--c:#ffb340;--d:#b35a00"></button>
+<button data-n="GT Silver" style="--c:#c8ccd4;--d:#5c6270"></button>
+<button data-n="Viola" style="--c:#b18cff;--d:#4b2a99"></button>
+</div>
+<div class="lbl">Finish</div>
+<div class="seg" id="finish"><span class="on">Gloss</span><span>Metallic</span><span>Matte</span></div>
+<div class="lbl">Doors</div>
+<div class="seg" id="doors"><span class="on">Closed</span><span>Open</span></div>
+<span class="btn primary">Save variant for quick launch</span>
+</div>
+</div>
+</div>
+<!-- CONTENT -->
+<div class="w-sec" data-sec="content">
+<div class="bigtabs"><span>CARS</span><span>TRACKS</span><span class="on">MODS</span></div>
+<div class="content">
+<div class="dropzone" id="dz">
+<svg viewbox="0 0 24 24"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"></path></svg>
+<b>Drop files anywhere on the window</b>
+<span class="muted">.zip · .7z · .rar · .kspkg · <span>folder</span></span>
+</div>
+<div class="card popup">
+<div class="h2">Detected – install?</div>
+<div class="mi"><i class="chk on"></i><span class="ic">🚗</span><div><b>Ferrari 296 GT3 <em>· car</em></b><small class="muted">ferrari_296_gt3_v1.2.zip</small></div></div>
+<div class="mi"><i class="chk on"></i><span class="ic">🏁</span><div><b>Nordschleife Tourist <em>· track</em></b><small class="muted">nos_tourist.7z</small></div></div>
+<div class="mi"><i class="chk on"></i><span class="ic">🧩</span><div><b>CMRT Essential HUD <em>· Lua app</em></b><small class="muted">cmrt-essential-hud.zip</small></div></div>
+<div class="row end"><span class="btn primary" id="inst">Install</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<!-- ONLINE -->
+<div class="w-sec" data-sec="online">
+<div class="bigtabs"><span class="on">SERVERS</span></div>
+<div class="filters"><div class="tbox wide">Search servers</div><span class="seg"><span class="on">All</span><span>Favourites</span><span>Not empty</span></span></div>
+<div class="servers">
+<div class="srv head"><span>Server</span><span>Track</span><span>Drivers</span><span>Ping</span><span></span></div>
+<div class="srv"><span>★ <b>EU #1 GT3 Sprint</b></span><span>Monza</span><span>18/24</span><span class="p g">24 ms</span><span class="btn sm">Join</span></div>
+<div class="srv"><span><b>Nordschleife Cruise</b></span><span>Nürburgring</span><span>31/40</span><span class="p g">38 ms</span><span class="btn sm">Join</span></div>
+<div class="srv"><span><b>Sunday League – practice</b></span><span>Imola</span><span>9/20</span><span class="p g">17 ms</span><span class="btn sm">Join</span></div>
+<div class="srv"><span><b>Hotlap Challenge</b></span><span>Brands Hatch</span><span>4/16</span><span class="p y">71 ms</span><span class="btn sm">Join</span></div>
+<div class="srv"><span><b>MX-5 Cup Night</b></span><span>Spa</span><span>12/24</span><span class="p y">55 ms</span><span class="btn sm">Join</span></div>
+</div>
+</div>
+<!-- SETTINGS -->
+<div class="w-sec" data-sec="settings">
+<div class="bigtabs"><span>EVO PADDOCK</span><span class="on">ASSETTO CORSA EVO</span><span>APPS</span><span>BACKUPS</span></div>
+<div class="settings">
+<div class="cats"><span class="on">Graphics</span><span>Controls</span><span>Audio</span><span>Camera</span><span>Assists</span></div>
+<div class="s-main">
+<div class="presets" id="presets">
+<span>Max FPS</span><span class="on">Efficient + frame gen</span><span>Balanced</span><span>High quality</span><span>Ultra</span>
+</div>
+<div class="cols">
+<div class="card">
+<div class="h2">Upscaling and frame generation</div>
+<div class="opt"><span>Frame Generation <i class="imp lo">FSR</i></span><i class="sw on"></i></div>
+<div class="opt"><span>Upscaling</span><div class="combo sm"><span>DLSS – Quality</span></div></div>
+<div class="opt"><span>NVIDIA Reflex</span><i class="sw on"></i></div>
+<div class="opt"><span>V-Sync</span><i class="sw"></i></div>
+</div>
+<div class="card">
+<div class="h2">Quality</div>
+<div class="opt"><span><span>Shadows</span> <i class="imp hi">high FPS cost</i></span><div class="combo sm"><span>Medium</span></div></div>
+<div class="opt"><span><span>Reflections</span> <i class="imp md">medium</i></span><div class="combo sm"><span>Low</span></div></div>
+<div class="opt"><span><span>Grass</span> <i class="imp md">medium</i></span><div class="combo sm"><span>Medium</span></div></div>
+<div class="opt"><span><span>FPS limit</span> <i class="imp lo">none</i></span><div class="combo sm"><span>120</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-status"><span id="wstatus">Ready – 77 cars, 18 tracks, 1 Free Roam world</span><span class="muted">v<span class="vnum">0.9</span></span></div>
+<!-- loading popup, as in the app -->
+<div class="load" hidden="" id="load">
+<div class="load-card">
+<div class="load-head" id="loadHead">
+<svg class="carsvg" viewbox="0 0 206 62"><path d="M6,46 C7,39 14,35 30,33 L58,29 C74,18 96,13 122,14 C142,15 158,21 171,29 L188,32 C196,34 200,40 200,46 L198,49 L176,49 A13,13 0 0 0 150,49 L60,49 A13,13 0 0 0 34,49 L8,49 Z M47,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M163,49 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"></path></svg>
+<div><b id="loadTitle">Brands Hatch · Grand Prix</b><span id="loadCar">Porsche 992 GT3 R</span></div>
+</div>
+<div class="load-body">
+<div class="load-msg"><i class="spin" id="spin"></i><span id="loadMsg">Starting Assetto Corsa EVO…</span></div>
+<div class="bar"><i id="loadBar"></i></div>
+<div class="row sb"><span class="muted">The game is loading the track and car – usually 20–60 seconds.</span><span class="btn" id="loadClose">Close</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="stage-hint muted">This is a live replica of the launcher – click the tabs, sliders, swatches and DRIVE!</p>
+</section>
+<!-- ===== Features ===== -->
+<section class="section" id="funkcje">
+<div class="sec-tabs reveal"><h2>FEATURES</h2></div>
+<div class="grid">
+<article class="card f reveal"><span class="ico" style="--a:#3A0F1A;--b:#E0213F">GO</span><h3>Quick launch</h3><p>Track, layout, mode (practice, hotlap, hot stint, race, weekend), weather and car. One click and you're in the session – every car and track available.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#0D3328;--b:#27AE60">MAP</span><h3>Free Roam</h3><p>World map, pick your starting car park, traffic, collisions, weather and time of day. Replays work in Free Roam too.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#2B1440;--b:#9B51E0">3D</span><h3>Showroom</h3><p>A real 3D car configurator: paint, finish, wheels and brakes, interior, number. Opening doors, saved variants for quick launch.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#3D2A08;--b:#F2994A">MOD</span><h3>Drop-in mods</h3><p>Drop a .zip/.7z/.rar anywhere on the window: cars, tracks and AC1 apps (Lua/CSP and Python) are detected, you tick and install.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#102A36;--b:#2D9CDB">APP</span><h3>In-game apps</h3><p>An AC1-style sidebar inside the game: tachometer, lap times, delta, tyres, track map, radar. CSP Lua apps like CMRT run too.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#3B0E2E;--b:#EB5797">HUD</span><h3>Your game HUD</h3><p>Toggle each EVO HUD widget, 5 layout profiles, “Hide HUD” and a clean recording mode.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#33200A;--b:#F2C94C">FPS</span><h3>Graphics and frame gen</h3><p>Presets from “Max FPS” to “Ultra”, linked options, help and FPS cost for each setting, one-click FSR Frame Generation even on RTX 30.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#262626;--b:#8E9AAF">FFB</span><h3>Controls</h3><p>Wheel, pad, keyboard tabs. Bind by pressing, axis deadzone, range and curve, FFB and effects.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#0E2240;--b:#2F80ED">CAM</span><h3>Replays and photo mode</h3><p>Grading, effects and framing in the game's free camera window, clean shots without UI, in replays too.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#0B2E2E;--b:#1ABC9C">NET</span><h3>Online</h3><p>The game's server list with filters, ping and favourites; Join opens the server in the game.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#3A0F1A;--b:#FF7A45">LAP</span><h3>Lap history</h3><p>Every lap from every session, recorded automatically while you drive.</p></article>
+<article class="card f reveal"><span class="ico" style="--a:#0D3328;--b:#3DDC97">BAK</span><h3>Backups and updates</h3><p>Settings and progress backed up before every game update. New EVO Paddock versions install themselves.</p></article>
+</div>
+</section>
+<!-- ===== In game ===== -->
+<section class="section" id="w-grze">
+<div class="sec-tabs reveal"><h2>IN GAME</h2></div>
+<div class="ingame">
+<figure class="shot reveal">
+<div class="game-fit"><div class="game" id="game" role="img" aria-label="EVO Paddock in-game apps: sidebar, delta, lap times, track map, tachometer and tyres">
+  <div class="g-road" aria-hidden="true"></div>
+  <aside class="g-side">
+    <div class="g-logo">EVO <b>PADDOCK</b></div>
+    <div class="g-h">APPS</div>
+    <div class="g-app on"><i>RPM</i>Tachometer<span class="g-sw"></span></div>
+    <div class="g-app on"><i>LAP</i>Lap times<span class="g-sw"></span></div>
+    <div class="g-app on"><i>TYR</i>Tyres<span class="g-sw"></span></div>
+    <div class="g-app"><i>FUE</i>Fuel<span class="g-sw"></span></div>
+    <div class="g-app on"><i>MAP</i>Track map<span class="g-sw"></span></div>
+    <div class="g-h">LUA APPS</div>
+    <div class="g-app on"><i>CM</i>CMRT Essential HUD<span class="g-sw"></span></div>
+    <div class="g-h">GAME HUD</div>
+    <div class="g-app"><i>HUD</i>Whole game HUD<span class="g-sw"></span></div>
+    <div class="g-prof"><span class="g-h">PROFILES</span><div><b class="on">1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div>
+  </aside>
+  <div class="g-w g-delta"><div class="g-dbar"><i id="gdbar"></i></div><b id="gdelta">−0.312</b></div>
+  <div class="g-w g-times">
+    <div class="g-row"><span>LAP <em>7</em> / 20</span><b>P3</b></div>
+    <div class="g-row"><span>CURRENT</span><b class="big" id="gcur">1:24.381</b></div>
+    <div class="g-row"><span>LAST</span><b>1:42.906</b></div>
+    <div class="g-row"><span>BEST</span><b class="good">1:42.215</b></div>
+  </div>
+  <div class="g-w g-map"><div class="g-row"><span>TRACK MAP · BRANDS HATCH GP</span></div>
+    <svg viewBox="0 0 230 118"><path id="gpath" d="M40,92 C18,92 12,70 26,58 L70,22 C84,10 104,12 112,26 L124,46 C130,56 142,58 152,50 L176,30 C192,18 214,28 210,48 L204,80 C201,96 186,104 170,100 L132,90 C120,87 110,92 102,100 C92,110 76,112 62,104 Z"/><circle id="gcar" r="5"/></svg>
+  </div>
+  <div class="g-w g-rpm">
+    <div class="g-leds" id="gleds"></div>
+    <div class="g-gear"><b id="ggear">4</b><span>RPM<br><b id="grpm">7 240</b></span><b class="g-spd"><span id="gspd">187</span><small>KM/H</small></b></div>
+  </div>
+  <div class="g-w g-tyres"><div class="g-row"><span>TYRES · H</span><b>6 LAPS</b></div>
+    <div class="g-tg">
+      <div><i class="t g"></i><i class="t g"></i><i class="t b"></i><p><b>87°</b><em class="good">−0.4 psi</em>95%</p></div>
+      <div><i class="t g"></i><i class="t y"></i><i class="t y"></i><p><b>92°</b><em class="warn">+0.8 psi</em>94%</p></div>
+      <div><i class="t b"></i><i class="t g"></i><i class="t g"></i><p><b>81°</b><em class="good">−0.2 psi</em>96%</p></div>
+      <div><i class="t g"></i><i class="t g"></i><i class="t g"></i><p><b>84°</b><em>0.0 psi</em>95%</p></div>
+    </div>
+  </div>
+</div></div>
+<figcaption class="muted">In-game apps as drawn by the add-on – accent colour, theme and scale come from Settings.</figcaption>
+</figure>
+<div class="ing-text reveal">
+<p class="lead">Touch the screen edge with the mouse: the sidebar slides out, a click shows an app, the pin keeps it. Positions and the 5 profiles save themselves.</p>
+<ul class="ticks">
+<li>Data straight from the game's official telemetry</li>
+<li>Track map from EVO's own racing lines – every circuit and Free Roam</li>
+<li>AC1 Lua apps run the way they do in CSP</li>
+<li>Photo mode in the free camera, clean screenshots on F9</li>
+</ul>
+<div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd><span class="muted">sidebar</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd><span class="muted">hide apps</span></div>
+</div>
+</div>
+</section>
+<!-- ===== Get started ===== -->
+<section class="section" id="start">
+<div class="sec-tabs reveal"><h2>GET STARTED</h2></div>
+<ol class="steps">
+<li class="card reveal"><b class="num">01</b><h3>Download</h3><p>A single <code>EvoPaddock.exe</code>. No installer, no .NET – keep it on your desktop if you like.</p></li>
+<li class="card reveal"><b class="num">02</b><h3>Run</h3><p>The first run asks for a language and finds the game in your Steam libraries (<b>Detect automatically</b>). Data lives in <code>%AppData%\EvoPaddock</code>.</p></li>
+<li class="card reveal"><b class="num">03</b><h3>Drive</h3><p>Pick a car and a track, hit <b>DRIVE!</b>. New versions arrive by themselves (Settings → Updates).</p></li>
+</ol>
+<p class="muted req">Requirements: Windows 10/11 64-bit, Assetto Corsa EVO on Steam.</p>
+</section>
+<!-- ===== Changes ===== -->
+<section class="section" id="zmiany">
+<div class="sec-tabs reveal"><h2>CHANGES</h2></div>
+<div class="changes" id="changes">
+<p class="muted"><a href="https://github.com/MeAssDev/evo-paddock-releases/releases">The changelog is on the GitHub releases page.</a></p>
+</div>
+<a class="more" href="https://github.com/MeAssDev/evo-paddock-releases/releases">All versions →</a>
+</section>
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+<div class="sec-tabs reveal"><h2>FAQ</h2></div>
+<details class="card reveal"><summary>Is it safe for the game?</summary><p>EVO Paddock reads game files read-only and backs up settings before changing them. Track mods keep the original data, which can be restored. Anything you disable is moved aside, never deleted.</p></details>
+<details class="card reveal"><summary>How do in-game apps work? Can I play online?</summary><p>Apps are drawn by a <a href="https://reshade.me">ReShade</a> add-on (<code>dxgi.dll</code> in the game folder). This is injection: a game update may break it for a while, and online protection may treat it as a disallowed modification. One button in Settings turns it off completely.</p></details>
+<details class="card reveal"><summary>Will AC1 and Content Manager apps work?</summary><p>CSP-format Lua apps run on a compatibility layer (e.g. CMRT). Large apps that draw in the 3D scene work partly. AC1 Python apps can be imported; running them is in progress.</p></details>
+<details class="card reveal"><summary>Windows warns about the file. What now?</summary><p>The exe isn't code-signed yet, so SmartScreen may say “Windows protected your PC”. Click “More info” → “Run anyway”. Only download from this page or the GitHub releases.</p></details>
+<details class="card reveal"><summary>How do I uninstall?</summary><p>Turn off in-game apps and mods in Settings, then delete <code>EvoPaddock.exe</code> and the <code>%AppData%\EvoPaddock</code> folder.</p></details>
+</section>
+<section class="final reveal">
+<h2 class="thin">Ready for the paddock?</h2>
+<a class="btn primary big dl-link" href="https://github.com/MeAssDev/evo-paddock-releases/releases/latest/download/EvoPaddock.exe">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"></path></svg>
+<span>Download EvoPaddock.exe</span>
+</a>
+</section>
+</main>
+<footer class="foot">
+<span class="brand"><span class="badge"><svg viewbox="0 0 26 26"><path d="M6,19 L12,7 L15,7 L9,19 Z M12,19 L18,7 L21,7 L15,19 Z"></path></svg></span><span class="word"><b>EVO</b> PADDOCK</span></span>
+<p>An unofficial fan-made tool, not affiliated with Kunos Simulazioni or 505 Games. Assetto Corsa EVO and the car and track names belong to their owners.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
